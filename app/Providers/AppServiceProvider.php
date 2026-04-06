@@ -2,7 +2,11 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\facades\Event;
+use App\Listeners\EnviarCorreo;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Support\ServiceProvider;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +23,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Event::Listen(Login::class, EnviarCorreo::class);
     }
 }
