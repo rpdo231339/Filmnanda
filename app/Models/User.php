@@ -24,9 +24,7 @@ class User extends Authenticatable
     'password',
     'is_admin',
 ];
-    protected $casts = [
-        'is_admin' => 'boolean',
-    ];
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -47,6 +45,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
     }
 }

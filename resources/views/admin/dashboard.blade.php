@@ -15,6 +15,10 @@
     <button class="btn btn-dark">Registrar Administrador</button>
 </a>
 
+<a href="{{ route('usuarios.index') }}">
+    <button class="btn btn-dark">Administrar Usuarios</button>
+</a>
+
 <br><br>
 
 <a href="{{ route('paquetes.index') }}">

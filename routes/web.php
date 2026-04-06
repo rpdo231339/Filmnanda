@@ -3,63 +3,106 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PaqueteController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return redirect('/acceso');
 });
 
-// Rutas públicas
 
-// Ruta para regresar la vista del registro
+
+
 Route::get('/registro', [
     AuthController::class, 'registerForm'
 ])->name('registro');
 
-// Ruta para guardar el registro de usuario
+
 Route::post('/registro', [
     AuthController::class, 'register'
 ])->name('registro.store');
 
-// Ruta para regresar la vista del inicio de sesión
+
 Route::get('/acceso', [
     AuthController::class, 'loginForm'
 ])->name('acceso');
 
-// Ruta para iniciar sesión
+
 Route::post('/acceso', [
     AuthController::class, 'login'
 ])->name('acceso.store');
 
-// Ruta para cerrar sesión
+
 Route::post('/cerrar', [
     AuthController::class, 'logout'
 ])->name('cerrar');
 
 
-// Rutas protegidas para usuarios con sesión iniciada
+
 Route::middleware(['usuario'])->group(function () {
 
-    Route::resource('paquetes', PaqueteController::class);
+    Route::get('/paquetes', [
+        PaqueteController::class, 'index'
+        ])->name('paquetes.index');
+
+    Route::get('/paquetes/create', [
+        PaqueteController::class, 'create'
+        ])->name('paquetes.create');
+
+    Route::post('/paquetes', [
+        PaqueteController::class, 'store'
+        ])->name('paquetes.store');
+
+    Route::get('/paquetes/{paquete}/edit', [
+        PaqueteController::class, 'edit'
+        ])->name('paquetes.edit');
+
+    Route::put('/paquetes/{paquete}', [
+        PaqueteController::class, 'update'
+        ])->name('paquetes.update');
+        
+    Route::delete('/paquetes/{paquete}', [
+        PaqueteController::class, 'destroy'
+        ])->name('paquetes.destroy');
 
 });
 
 
-// Rutas protegidas solo para administradores
+
 Route::middleware(['auth', 'admin'])->group(function () {
 
-    // Panel admin
     Route::get('/admindashboard', [
         AuthController::class, 'adminDashboard'
     ])->name('admindashboard');
 
-    // Vista registrar admin
+
     Route::get('/registroadmin', [
         AuthController::class, 'adminRegisterForm'
     ])->name('registro.admin');
 
-    // Guardar admin
     Route::post('/registroadmin', [
         AuthController::class, 'adminRegister'
     ])->name('registro.admin.store');
 
+    Route::get('/usuarios', [
+        UserController::class, 'index'
+        ])->name('usuarios.index');
+
+    Route::get('/usuarios/create', [
+        UserController::class, 'create'
+        ])->name('usuarios.create');
+
+    Route::post('/usuarios', [
+        UserController::class, 'store'
+        ])->name('usuarios.store');
+    Route::get('/usuarios/{usuario}/edit', [
+        UserController::class, 'edit'
+        ])->name('usuarios.edit');
+
+    Route::put('/usuarios/{usuario}', [
+        UserController::class, 'update'
+        ])->name('usuarios.update');
+
+    Route::delete('/usuarios/{usuario}', [
+        UserController::class, 'destroy'
+        ])->name('usuarios.destroy');
 });
