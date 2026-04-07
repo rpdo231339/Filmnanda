@@ -26,17 +26,17 @@
 
     <div class="mb-3">
         <label class="form-label">Nombre</label>
-        <input type="text" name="name" class="form-control" value="{{ old('name') }}">
+        <input type="text" name="name" class="form-control" >
     </div>
 
     <div class="mb-3">
         <label class="form-label">Correo electrónico</label>
-        <input type="email" name="email" class="form-control" value="{{ old('email') }}">
+        <input type="email" name="email" class="form-control" >
     </div>
 
     <div class="mb-3">
         <label class="form-label">Teléfono</label>
-        <input type="text" name="phone" class="form-control" value="{{ old('phone') }}">
+        <input type="text" name="phone" class="form-control" >
     </div>
 
     <div class="mb-3">

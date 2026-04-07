@@ -94,6 +94,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/usuarios', [
         UserController::class, 'store'
         ])->name('usuarios.store');
+        
     Route::get('/usuarios/{usuario}/edit', [
         UserController::class, 'edit'
         ])->name('usuarios.edit');
