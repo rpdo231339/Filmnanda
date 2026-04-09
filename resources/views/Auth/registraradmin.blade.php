@@ -12,26 +12,26 @@
 <h1>REGISTRO DE ADMINISTRADOR</h1>
 
 <form action="{{ route('registro.admin.store') }}" method="POST">
-    @csrf
+ @csrf
 
-    <input type="text" name="name" placeholder="Nombre" class="form-control" required>
+    <input type="text" name="name" placeholder="Nombre" class="form-control" >
     <br>
 
-    <input type="email" name="email" placeholder="Correo" class="form-control" required>
+    <input type="email" name="email" placeholder="Correo" class="form-control" >
     <br>
 
-    <input type="text" name="phone" placeholder="Teléfono" class="form-control" required>
+    <input type="text" name="phone" placeholder="Teléfono" class="form-control" >
     <br>
 
-    <input type="password" name="password" placeholder="Contraseña" class="form-control" required>
+    <input type="password" name="password" placeholder="Contraseña" class="form-control" >
     <br>
 
-    <input type="password" name="password_confirmation" placeholder="Confirmar Contraseña" class="form-control" required>
+    <input type="password" name="password_confirmation" placeholder="Confirmar Contraseña" class="form-control" >
     <br>
 
     <button type="submit" class="btn btn-success">Guardar Administrador</button>
+    <a href="{{ route('admindashboard') }}" class="btn btn-secondary">regresar</a>
 </form>
-
 @endsection
 </body>
 </html>

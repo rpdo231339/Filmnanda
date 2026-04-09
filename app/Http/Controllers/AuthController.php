@@ -43,7 +43,7 @@ class AuthController extends Controller
             return redirect()->route('admindashboard');
         }
 
-        return redirect()->route('paquetes.index');
+        return redirect()->route('reservaciones.index');
     }
 
     return back()->with('error', 'Datos incorrectos');
@@ -60,7 +60,7 @@ class AuthController extends Controller
     //Vista del panel de administrador 
     public function adminDashboard(){
     if(!Auth::check() || !Auth::user()->is_admin){
-        return redirect()->route('paquetes.index');
+        return redirect()->route('reservaciones.index');
     }
 
     return view('admin.dashboard');
@@ -68,7 +68,7 @@ class AuthController extends Controller
 
 public function adminRegisterForm(){
     if(!Auth::check() || !Auth::user()->is_admin){
-        return redirect()->route('paquetes.index');
+        return redirect()->route('reservaciones.index');
     }
 
     return view('auth.registraradmin');
@@ -76,7 +76,7 @@ public function adminRegisterForm(){
 
 public function adminRegister(Request $request){
     if(!Auth::check() || !Auth::user()->is_admin){
-        return redirect()->route('paquetes.index');
+        return redirect()->route('reservaciones.index');
     }
 
     $request->validate([

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('telefono');
             $table->date('fecha_evento');
             $table->string('lugar');
-            $table->foreignId('paquete_id')->constrained('paquetes')->onDelete('cascade');
+            $table->foreignId('paquete_id')->onDelete('cascade');
             $table->string('estado')->default('Pendiente');
             $table->timestamps();
         });

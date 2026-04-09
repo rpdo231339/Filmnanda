@@ -16,7 +16,7 @@ class AdminMiddleware
         }
 
         if (!Auth::user()->is_admin) {
-            return redirect()->route('paquetes.index');
+            return redirect()->route('reservaciones.index');
         }
 
         return $next($request);

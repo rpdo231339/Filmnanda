@@ -58,7 +58,7 @@
     </div>
 
     <button type="submit" class="btn btn-success">Guardar</button>
-    <a href="{{ route('usuarios.index') }}" class="btn btn-secondary">Cancelar</a>
+    <a href="{{ route('usuarios.index') }}" class="btn btn-secondary">Regresar</a>
 </form>
 
 @endsection

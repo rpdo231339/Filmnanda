@@ -9,10 +9,10 @@
     @extends('layouts.app')
     @section('content')
 
-<form action="{{ route('cerrar') }}" method="POST" class="text-end">
+<form action="{{ route('admindashboard') }}" class="text-end">
     @csrf
-    <button type="submit" class="btn btn-danger">
-        Cerrar sesión
+    <button type="submit" class="btn btn-secondary">
+        Regresar
     </button>
 </form>
 

@@ -15,7 +15,7 @@
     @csrf
     <div class="input-group mb-3">
         <span class="input-group-text" id="basic-addon1"><i class="fa-solid fa-photo-film"></i>  </span>
-        <input type="text" name="nombre" placeholder="Nombre"  class="form-control">
+        <input type="text" name="nombre" placeholder="Nombre"  class="form-control" >
     </div>
     
     <div class="input-group mb-3">
